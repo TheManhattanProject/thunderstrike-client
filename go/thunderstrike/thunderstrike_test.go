@@ -56,8 +56,8 @@ func TestPlaintextIsRefused(t *testing.T) {
 // (and THUNDERSTRIKE_SERVER_NAME) for the real, TLS-only server. Without
 // THUNDERSTRIKE_CA the stand-in is assumed (plaintext). THUNDERSTRIKE_SMOKE_BIG=1
 // adds a 128 MiB value (the default with TLS). THUNDERSTRIKE_SMOKE_MUX=off
-// forces the legacy framing; by default every connection must have
-// negotiated multiplexing and values over 1 MiB gone chunked.
+// sends each request in one frame. By default every connection must
+// negotiate multiplexing and chunk values over 1 MiB.
 func TestAgainstAServer(t *testing.T) {
 	addr := os.Getenv("THUNDERSTRIKE_TEST_ADDR")
 	if addr == "" {
@@ -134,8 +134,8 @@ func TestAgainstAServer(t *testing.T) {
 		if ms.Connections != st.ConnectionsReady || ms.ChunkedRequests < 2 || ms.ChunkedReplies < 2 {
 			t.Fatalf("multiplexing not in use: %+v (ready %d)", ms, st.ConnectionsReady)
 		}
-	} else if ms != (MuxStats{}) {
-		t.Fatalf("legacy framing asked for, got %+v", ms)
+	} else if ms.Connections != 0 || ms.ChunkedRequests != 0 {
+		t.Fatalf("expected one frame per request, got %+v", ms)
 	}
 	t.Logf("framing: mux=%v %+v", mux, ms)
 }

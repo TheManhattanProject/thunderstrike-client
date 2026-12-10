@@ -197,7 +197,7 @@ type Config struct {
 	// TLSClientCertPem and TLSClientKeyPem present a client
 	// certificate (mTLS) to a server started with
 	// THUNDERSTRIKE_TLS_CLIENT_CA: the chain, leaf first, and the leaf's
-	// PKCS#8 Ed25519 key, both PEM.
+	// PKCS#8 ML-DSA-44 key, both PEM.
 	TLSClientCertPem []byte
 	TLSClientKeyPem  []byte
 
@@ -252,12 +252,10 @@ type Config struct {
 	// DisableTCPNoDelay turns Nagle back on. Leave it false.
 	DisableTCPNoDelay bool
 
-	// DisableMultiplexing forces the legacy framing: no HELLO is sent.
-	// By default every connection asks the server for frame
-	// multiplexing, so a value larger than MuxChunkBytes travels in
-	// chunks with other requests and replies between them, and a small
-	// operation never waits behind a whole large one on its connection.
-	// A server that does not grant it gets the legacy framing anyway.
+	// DisableMultiplexing sends each request in one frame. The client
+	// still negotiates support for streamed replies. By default it also
+	// asks for multiplexing, so requests larger than MuxChunkBytes can
+	// travel in chunks interleaved with other operations.
 	DisableMultiplexing bool
 	// MuxChunkBytes is the chunk size for large values on a multiplexed
 	// connection. 0 keeps the default, 1 MiB; held to the server's
@@ -839,7 +837,8 @@ type MuxStats struct {
 	Connections uint64
 	// Requests whose value went in chunks.
 	ChunkedRequests uint64
-	// Replies that came in chunks.
+	// Replies that came in chunks, including streamed replies when
+	// DisableMultiplexing is set.
 	ChunkedReplies uint64
 }
 

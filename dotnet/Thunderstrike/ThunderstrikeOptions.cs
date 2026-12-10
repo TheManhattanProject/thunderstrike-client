@@ -107,7 +107,7 @@ public sealed class ThunderstrikeOptions
     /// </summary>
     public byte[]? TlsClientCertPem { get; set; }
 
-    /// <summary>mTLS: the client's PKCS#8 Ed25519 key, PEM.</summary>
+    /// <summary>mTLS: the client's PKCS#8 ML-DSA-44 key, PEM.</summary>
     public byte[]? TlsClientKeyPem { get; set; }
 
     /// <summary>

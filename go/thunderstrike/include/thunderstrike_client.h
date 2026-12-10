@@ -308,8 +308,10 @@ int32_t thunderstrike_config_set_busy_retries(thunderstrike_config *cfg, uint32_
  * connection, and the server sends large replies the same way — so a small
  * request or reply waits behind at most one chunk of a large transfer, not
  * the whole value. A server that does not grant it (THUNDERSTRIKE_MUX=0), or does
- * not know HELLO, gets the legacy framing. 0 forces the legacy framing and
- * sends no HELLO.
+ * not know HELLO, gets the legacy framing. 0 keeps one frame per request:
+ * the HELLO then asks only for the abort frame, so a large reply the
+ * server streams still arrives chunked and may end in an ABORT (the
+ * request fails with the server's status; the connection is kept).
  */
 int32_t thunderstrike_config_set_multiplexing(thunderstrike_config *cfg, int32_t on);
 
@@ -372,7 +374,7 @@ int32_t thunderstrike_config_set_tls(thunderstrike_config *cfg,
  * server started with THUNDERSTRIKE_TLS_CLIENT_CA requires it of everyone).
  *
  * `cert_pem` is the client's PEM certificate chain, leaf first, chaining
- * to the server's client CA; `key_pem` is the leaf's PKCS#8 Ed25519 key.
+ * to the server's client CA; `key_pem` is the leaf's PKCS#8 ML-DSA-44 key.
  * A key that does not match the certificate is refused here with
  * THUNDERSTRIKE_ERR_CONFIG. Either order with thunderstrike_config_set_tls works. Both
  * are copied before this returns. */

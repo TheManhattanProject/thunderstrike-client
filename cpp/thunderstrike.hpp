@@ -303,7 +303,7 @@ public:
     }
 
     /// mTLS: the client certificate chain (leaf first) and its PKCS#8
-    /// Ed25519 key, both PEM, for a server started with
+    /// ML-DSA-44 key, both PEM, for a server started with
     /// `THUNDERSTRIKE_TLS_CLIENT_CA`. Either order with `tls` works.
     options& client_identity(std::string_view cert_pem, std::string_view key_pem) {
         detail::check(thunderstrike_config_set_client_identity(cfg_, detail::bytes(cert_pem),

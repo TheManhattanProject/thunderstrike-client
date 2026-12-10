@@ -303,7 +303,7 @@ impl fmt::Debug for Tls {
 pub struct ClientIdentity {
     /// The certificate chain, leaf first, PEM.
     pub cert_pem: Vec<u8>,
-    /// The leaf's PKCS#8 Ed25519 private key, PEM.
+    /// The leaf's PKCS#8 ML-DSA-44 private key, PEM.
     pub key_pem: Vec<u8>,
 }
 

@@ -505,7 +505,7 @@ class Thunderstrike:
         tls_server_name: str | None = None,
         tls_ca_pem: bytes | str | None = None,
         # mTLS: the client certificate chain (leaf first) and its PKCS#8
-        # Ed25519 key, both PEM, for a server started with
+        # ML-DSA-44 key, both PEM, for a server started with
         # THUNDERSTRIKE_TLS_CLIENT_CA.
         tls_client_cert_pem: bytes | str | None = None,
         tls_client_key_pem: bytes | str | None = None,

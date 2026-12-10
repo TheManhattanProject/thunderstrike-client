@@ -35,7 +35,7 @@ export interface ThunderstrikeOptions {
   tlsCaPem?: string | Buffer;
   /**
    * mTLS, for a server started with THUNDERSTRIKE_TLS_CLIENT_CA: the client
-   * certificate chain (leaf first) and its PKCS#8 Ed25519 key, PEM.
+   * certificate chain (leaf first) and its PKCS#8 ML-DSA-44 key, PEM.
    */
   tlsClientCertPem?: string | Buffer;
   tlsClientKeyPem?: string | Buffer;

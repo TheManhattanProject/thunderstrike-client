@@ -113,7 +113,7 @@ public final class ThunderstrikeOptions {
 
     /**
      * mTLS: present this client certificate chain (leaf first) and its
-     * PKCS#8 Ed25519 key, both PEM, to a server started with {@code
+     * PKCS#8 ML-DSA-44 key, both PEM, to a server started with {@code
      * THUNDERSTRIKE_TLS_CLIENT_CA}.
      */
     public ThunderstrikeOptions clientIdentity(byte[] certPem, byte[] keyPem) {

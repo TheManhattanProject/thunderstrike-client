@@ -234,7 +234,7 @@ final class Options
 
     /**
      * mTLS: the client certificate chain (leaf first) and its PKCS#8
-     * Ed25519 key, PEM, for a server started with THUNDERSTRIKE_TLS_CLIENT_CA.
+     * ML-DSA-44 key, PEM, for a server started with THUNDERSTRIKE_TLS_CLIENT_CA.
      */
     public function clientIdentity(string $certPem, string $keyPem): self
     {
