@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-thunderstrike"
+version = "0.1.0"
+description = "LangChain stores, chat history, caches and tools for Thunderstrike"
+readme = "README.md"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["langchain-core>=1.0,<2", "thunderstrike>=0.1.5,<0.2"]
+
+[project.urls]
+Documentation = "https://github.com/TheManhattanProject/thunderstrike-client/tree/main/integrations/langchain"
+Repository = "https://github.com/TheManhattanProject/thunderstrike-client"
+
+[tool.setuptools]
+packages = ["langchain_thunderstrike"]

@@ -33,6 +33,7 @@ jobs:
   assets:
     name: fetch and verify the release assets
     outputs:
+      langchain: ${{ startsWith(github.event.release.tag_name || inputs.tag, 'langchain-v') }}
       prerelease: ${{ steps.release.outputs.prerelease }}
     runs-on: ubuntu-latest
     steps:
@@ -56,9 +57,30 @@ jobs:
           path: assets/
           retention-days: 7
 
+  # The adapters are versioned independently. The initial scoped npm
+  # publication uses the authenticated CLI.
+  langchain-pypi:
+    needs: assets
+    if: needs.assets.outputs.langchain == 'true' && needs.assets.outputs.prerelease == 'false'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: assets
+          path: assets
+      - name: Select the adapter wheel for the release version
+        run: |
+          [[ "$TAG" =~ ^langchain-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir dist
+          cp "assets/langchain_thunderstrike-${TAG#langchain-v}-py3-none-any.whl" dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
   pypi:
     needs: assets
-    if: needs.assets.outputs.prerelease == 'false' || contains(github.event.release.tag_name || inputs.tag, '-linux-windows.')
+    if: needs.assets.outputs.langchain != 'true' && (needs.assets.outputs.prerelease == 'false' || contains(github.event.release.tag_name || inputs.tag, '-linux-windows.'))
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -102,7 +124,7 @@ jobs:
 
   npm:
     needs: assets
-    if: needs.assets.outputs.prerelease == 'false'
+    if: needs.assets.outputs.langchain != 'true' && (needs.assets.outputs.prerelease == 'false')
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -129,7 +151,7 @@ jobs:
 
   crates:
     needs: assets
-    if: needs.assets.outputs.prerelease == 'false'
+    if: needs.assets.outputs.langchain != 'true' && (needs.assets.outputs.prerelease == 'false')
     runs-on: ubuntu-latest
     environment: crates
     permissions:
@@ -152,7 +174,7 @@ jobs:
 
   nuget:
     needs: assets
-    if: needs.assets.outputs.prerelease == 'false'
+    if: needs.assets.outputs.langchain != 'true' && (needs.assets.outputs.prerelease == 'false')
     runs-on: ubuntu-latest
     environment: nuget
     permissions:

@@ -25,6 +25,12 @@ step on your machine, except Go's usual cgo.
 Platforms: Linux x86-64 and ARM64 (glibc 2.17 or newer; musl too for Go,
 Rust and C), Windows x86-64, and macOS on Intel x86-64 and Apple silicon.
 
+## LangChain
+
+The [Python and Node.js adapters](integrations/langchain/README.md) add
+generation and embedding caches, chat history, batch stores and scoped
+agent tools. They use an existing Thunderstrike client.
+
 ## Connect
 
 This client requires a server supporting TLS 1.3 with X25519MLKEM768

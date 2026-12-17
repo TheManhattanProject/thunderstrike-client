@@ -1,0 +1,34 @@
+{
+  "name": "@shortsqueeze/langchain-thunderstrike",
+  "version": "0.1.0",
+  "description": "LangChain stores, chat history, caches and tools for Thunderstrike",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheManhattanProject/thunderstrike-client.git",
+    "directory": "integrations/langchain/node"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@langchain/core": "^1.0.0",
+    "@shortsqueeze/thunderstrike": "^0.1.5"
+  },
+  "dependencies": { "zod": "^4.0.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
